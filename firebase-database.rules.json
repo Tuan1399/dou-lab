@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        "members": {
+          ".read": "auth != null",
+          "$slot": {
+            ".write": "auth != null && ((($slot == 'u1') && ((!data.exists() && newData.child('uid').val() == auth.uid && root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() != auth.uid) || (data.child('uid').val() == auth.uid && newData.child('uid').val() == auth.uid))) || (($slot == 'u2') && ((!data.exists() && newData.child('uid').val() == auth.uid && root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() != auth.uid) || (data.child('uid').val() == auth.uid && newData.child('uid').val() == auth.uid))))",
+            ".validate": "newData.hasChildren(['uid', 'name', 'joinedAt']) && newData.child('uid').isString() && newData.child('name').isString()"
+          }
+        },
+        "appState": {
+          ".read": "auth != null && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)",
+          ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)"
+        },
+        "session": {
+          ".read": "auth != null && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)",
+          ".write": "auth != null && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)"
+        },
+        "presence": {
+          ".read": "auth != null && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)",
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && (root.child('rooms').child($roomId).child('members').child('u1').child('uid').val() == auth.uid || root.child('rooms').child($roomId).child('members').child('u2').child('uid').val() == auth.uid)"
+          }
+        }
+      }
+    }
+  }
+}
